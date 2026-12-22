@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction: Foundations and the PLANT Strategy | Knowledge Check</title>
+<meta name="description" content="Low-stakes knowledge check for Introduction: Foundations and the PLANT Strategy.">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#000000; --muted:#3d4650; --line:#d9d6cc;
+  --accent:#485d70; --accent-ink:#ffffff; --accent-soft:#e9ecef; --brand2:#b4b135; --brand2-ink:#000000;
+  --ok:#0b6b3a; --ok-bg:#e7f4ec; --no:#8a3b0b; --no-bg:#fcefe3; --info:#485d70; --info-bg:#eceff2;
+  --focus:#000000;
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+.crumb{font-size:.95rem;margin:0 0 .75rem}
+header.page{background:var(--accent);color:#fff;border-bottom:6px solid var(--brand2);border-radius:10px;padding:1.1rem 1.25rem 1rem}
+header.page h1{font-size:1.75rem;line-height:1.2;margin:.1rem 0 .25rem;color:#fff}
+header.page .eyebrow{margin:0;color:#fff;font-size:.95rem;font-weight:600;letter-spacing:.02em}
+header.page .meta{margin:.25rem 0 0;color:#fff;font-size:.95rem}
+.note{background:var(--info-bg);border-left:4px solid var(--info);padding:.7rem .9rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.97rem}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:.6rem 0 .5rem;margin:0 0 .5rem;border-bottom:1px solid var(--line)}
+.progress label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.25rem}
+progress{width:100%;height:.7rem;accent-color:var(--brand2)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:1rem 0;padding:0}
+.q fieldset{border:0;margin:0;padding:1rem 1.1rem 1.1rem;min-width:0}
+.q legend{padding:0;width:100%;float:left;margin:0 0 .6rem}
+.q legend+*{clear:both}
+.qhead{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin-bottom:.35rem}
+.qnum{font-weight:700;font-size:.9rem;color:var(--muted)}
+.qtype{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--brand2);color:var(--brand2-ink);padding:.1rem .5rem;border-radius:999px}
+.qtext{display:block;font-size:1.08rem;font-weight:600}
+.q.done{border-color:var(--ok)}
+.hint{color:var(--muted);font-size:.9rem;margin:.1rem 0 .5rem}
+.opts{list-style:none;margin:0;padding:0}
+.opt{margin:.4rem 0}
+.opt label{display:flex;gap:.65rem;align-items:flex-start;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--card)}
+.opt label:hover{border-color:var(--accent)}
+.opt input{margin-top:.28rem;width:1.1rem;height:1.1rem;flex:none;accent-color:var(--accent)}
+.opt.good label{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad label{border-color:var(--no);background:var(--no-bg)}
+.mark{font-weight:700;margin-left:auto;white-space:nowrap;padding-left:.5rem}
+.opt.good .mark{color:var(--ok)}
+.opt.bad .mark{color:var(--no)}
+.rows{display:grid;gap:.5rem;margin:.25rem 0}
+.row{display:grid;grid-template-columns:minmax(7rem,1fr) 2fr;gap:.5rem .75rem;align-items:center;padding:.5rem .65rem;border:1px solid var(--line);border-radius:8px}
+.row .lhs{font-weight:600}
+.row.good{border-color:var(--ok);background:var(--ok-bg)}
+.row.bad{border-color:var(--no);background:var(--no-bg)}
+.row .cell{display:flex;gap:.5rem;align-items:center}
+.row .mark{margin-left:0}
+@media (max-width:34rem){.row{grid-template-columns:1fr}}
+select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--muted);border-radius:6px;padding:.4rem .5rem;max-width:100%}
+select{width:100%}
+.cloze{font-size:1.05rem;line-height:2.4}
+.cloze select{width:auto;min-width:9rem;margin:0 .2rem}
+.cloze .blank.good select{border-color:var(--ok);background:var(--ok-bg)}
+.cloze .blank.bad select{border-color:var(--no);background:var(--no-bg)}
+.cloze .mark{margin:0 .25rem 0 0;padding:0}
+.cloze .good .mark{color:var(--ok)}
+.cloze .bad .mark{color:var(--no)}
+ol.order{list-style:none;margin:.25rem 0;padding:0;counter-reset:n}
+ol.order li{display:flex;gap:.6rem;align-items:center;padding:.5rem .65rem;margin:.4rem 0;border:1px solid var(--line);border-radius:8px;background:var(--card);counter-increment:n}
+ol.order li::before{content:counter(n);flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--brand2);color:var(--brand2-ink);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+ol.order li .txt{flex:1}
+ol.order li.good{border-color:var(--ok);background:var(--ok-bg)}
+ol.order li.bad{border-color:var(--no);background:var(--no-bg)}
+.mv{display:flex;gap:.25rem;flex:none}
+.mv button{min-width:2.4rem;min-height:2.4rem;font-size:1rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+.mv button:hover:not(:disabled){border-color:var(--accent)}
+.mv button:disabled{opacity:.4;cursor:default}
+textarea{width:100%;min-height:6.5rem;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.btn{font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:8px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;min-height:2.6rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.07)}
+.btn[hidden]{display:none}
+.fb{margin-top:.8rem;border-radius:8px;padding:0}
+.fb:empty{display:none}
+.fb>div{padding:.7rem .9rem;border-radius:8px;border-left:4px solid}
+.fb .ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb .no{background:var(--no-bg);border-color:var(--no)}
+.fb .info{background:var(--info-bg);border-color:var(--info)}
+.fb strong.lead{display:block;margin-bottom:.15rem}
+.fb .ok strong.lead{color:var(--ok)}
+.fb .no strong.lead{color:var(--no)}
+.fb .info strong.lead{color:var(--info)}
+.ref{display:inline-block;margin-top:.35rem;font-size:.88rem;color:var(--muted)}
+.done-msg{background:var(--ok-bg);border:1px solid var(--ok);border-radius:10px;padding:1rem 1.1rem;margin:1.25rem 0}
+.done-msg h2{margin:.0 0 .3rem;font-size:1.2rem;color:var(--ok)}
+.done-msg[hidden]{display:none}
+nav.lessonnav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 .5rem;font-weight:600}
+footer.page{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* landing page */
+.sessions h2{font-size:1.15rem;margin:1.75rem 0 .5rem}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.cards a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.cards a:hover{border-color:var(--accent)}
+.cards .t{font-weight:700;color:var(--accent)}
+.cards .m{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.q{transition:border-color .2s}}
+
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:.05rem .45rem;border-radius:.6rem;background:var(--accent);color:#fff;margin-right:.3rem}
+
+.progress{border-bottom:3px solid var(--brand2)}
+.cards a:hover{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--brand2)}
+.opt label:hover{box-shadow:inset 4px 0 0 var(--brand2)}
+.btn.primary:focus-visible,.btn:focus-visible{outline-color:#000}
+
+.mq{margin:.5rem 0 .2rem;padding:.4rem .7rem;border-left:4px solid var(--brand2);background:rgba(255,255,255,.6);font-size:.95rem}
+.mqlab{font-weight:700}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumb"><a href="../index.html">&larr; All knowledge checks</a></p>
+  <header class="page">
+    <p class="eyebrow">Introduction &middot; Introduction</p>
+    <h1>Foundations and the PLANT Strategy</h1>
+    <p class="meta">Church PLANT Manual, pp. 3–11 &middot; 11 questions</p>
+  </header>
+  <div class="note"><strong>Low-stakes practice.</strong> Nothing here is scored, timed, or saved. Answer in any order and try again as often as you like.</div>
+  <noscript><div class="note">This knowledge check needs JavaScript to run.</div></noscript>
+  <div class="progress">
+    <label for="progress" id="progress-label">0 of 11 done</label>
+    <progress id="progress" value="0" max="11"></progress>
+  </div>
+  <main id="questions"></main>
+  <div id="done" class="done-msg" hidden>
+    <h2>You have worked through every question.</h2>
+    <p>Want another pass? Starting over reshuffles the answer choices.</p>
+    <button type="button" class="btn primary" data-restart>Start over</button>
+  </div>
+  <nav class="lessonnav" aria-label="More knowledge checks"><span></span><a href="../seminar-01-charting-your-course/index.html">Seminar 1: Charting Your Course &rarr;</a></nav>
+  <footer class="page">
+    Practice questions based on the <em>Church PLANT Manual</em>, edited by Rev. Ted Smith (World Impact Press, 2024). Page numbers refer to the printed manual.
+  </footer>
+</div>
+<script type="application/json" id="lesson-data">
+{
+ "questions": [
+  {
+   "t": "tf",
+   "q": "The manual describes the devil as roughly God’s equal, locked in a struggle whose outcome is still undecided.",
+   "a": false,
+   "w": "The manual states plainly that the devil is not God’s equal, is not all-powerful, and is no match for Jesus.",
+   "pg": [
+    3
+   ],
+   "qt": [
+    "To be clear, the devil is not God’s equal.",
+    3
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "How does the manual contrast the world and the church?",
+   "o": [
+    "The world is influenced (controlled) by Satan. By contrast, the Church is influenced (controlled) by the Holy Spirit.",
+    "The world is influenced (controlled) by the Holy Spirit. By contrast, the Church is influenced (controlled) by Satan.",
+    "The world and the Church are equally influenced (controlled) by Satan, since the devil is God’s equal.",
+    "The world is influenced (controlled) by human institutions. By contrast, the Church is influenced (controlled) by tradition."
+   ],
+   "a": 0,
+   "w": "The manual treats these as the two spheres people live in, which is the key to seeing why the church is needed.",
+   "pg": [
+    4
+   ],
+   "qt": [
+    "The world is influenced (controlled) by Satan.",
+    4
+   ]
+  },
+  {
+   "t": "match",
+   "q": "Using Ephesians 2–3, the manual answers “Why do we need more churches?” with two words. Match each word to its meaning.",
+   "w": "God works <em>in<\/em> the church (it is the locus of salvation and the Spirit’s presence) and <em>through<\/em> the church (it is God’s agent in reconciling the world).",
+   "pairs": [
+    [
+     "Locus",
+     "The place or context where God works among His people"
+    ],
+    [
+     "Agent",
+     "The willing servant through whom God advances kingdom purposes"
+    ]
+   ],
+   "pg": [
+    4
+   ],
+   "qt": [
+    "Another way of saying this is that the church is the “locus” (location, place, and/or context) of God’s salvation, of the empowering presence of the Holy Spirit, and the authentic expression of the Kingdom’s life and witness.",
+    4
+   ]
+  },
+  {
+   "t": "order",
+   "q": "Put the first six stages of the Pauline Cycle in order.",
+   "w": "The full cycle continues with Leadership Consecrated, Believers Commended, Relationships Continued, and Sending Churches Convened.",
+   "items": [
+    "Missionaries Commissioned",
+    "Audience Contacted",
+    "Gospel Communicated",
+    "Hearers Converted",
+    "Believers Congregated",
+    "Faith Confirmed"
+   ],
+   "pg": [
+    5
+   ]
+  },
+  {
+   "t": "ms",
+   "q": "World Impact developed a three-fold missionary approach from the Pauline Cycle. Which three words name it?",
+   "o": [
+    "Evangelism",
+    "Equipping",
+    "Empowerment",
+    "Enforcement",
+    "Enlistment"
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "w": "The PLANT strategy grew out of this three-fold approach of Evangelism, Equipping, and Empowerment.",
+   "pg": [
+    6
+   ]
+  },
+  {
+   "t": "order",
+   "q": "Put the five PLANT phases in order.",
+   "w": "Prepare: be the church. Launch: expand the church. Assemble: establish the church. Nurture: mature the church. Transition: multiply the church.",
+   "items": [
+    "Prepare",
+    "Launch",
+    "Assemble",
+    "Nurture",
+    "Transition"
+   ],
+   "pg": [
+    7
+   ],
+   "qt": [
+    "Church Planting Overview4 How to PLANT a Church Prepare: Be the Church Principle: A church is birthed from an existing church.",
+    7
+   ]
+  },
+  {
+   "t": "match",
+   "q": "Match each PLANT phase to its guiding principle.",
+   "w": "Each phase has its own principle, and the principles build on one another.",
+   "pairs": [
+    [
+     "Prepare",
+     "A church is birthed from an existing church."
+    ],
+    [
+     "Launch",
+     "Begin inviting people to join the community."
+    ],
+    [
+     "Assemble",
+     "Get the church to the point where it can be announced to the neighborhood."
+    ],
+    [
+     "Nurture",
+     "Leaders develop and practice their gifts under pastoral oversight."
+    ],
+    [
+     "Transition",
+     "Raise up leaders to take over the plant or send teams to plant daughter churches."
+    ]
+   ],
+   "pg": [
+    7
+   ],
+   "qt": [
+    "Church Planting Overview4 How to PLANT a Church Prepare: Be the Church Principle: A church is birthed from an existing church.",
+    7
+   ]
+  },
+  {
+   "t": "match",
+   "q": "The manual pairs each PLANT phase with a stage in a parent–child metaphor. Match them.",
+   "w": "The metaphor runs from conception through childbirth to a church that reaches maturity and can reproduce.",
+   "pairs": [
+    [
+     "Prepare",
+     "Decision and conception"
+    ],
+    [
+     "Launch",
+     "Pre-natal care"
+    ],
+    [
+     "Assemble",
+     "Childbirth"
+    ],
+    [
+     "Nurture",
+     "Growth and parenting"
+    ],
+    [
+     "Transition",
+     "Maturity to adulthood"
+    ]
+   ],
+   "pg": [
+    10,
+    11
+   ]
+  },
+  {
+   "t": "ms",
+   "q": "Which of these are among the Ten Principles of Church Planting?",
+   "o": [
+    "Jesus is Lord.",
+    "Avoid a fortress mentality.",
+    "Think reproducibility.",
+    "Be exclusive: Only those who qualify may come.",
+    "Be culturally specific: Change your culture before you come."
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "w": "Principle 5 says to avoid a fortress mentality, principle 10 says to think reproducibility, and principle 1 grounds everything in the lordship of Jesus. Principles 4 and 8 point the opposite way from the last distractor.",
+   "pg": [
+    8,
+    9
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "<span class=\"tag\">Real-world example<\/span> A study led by Lifeway Research in 2007 found that about 68% of U.S. church plants were still functioning four years later. A skeptic says, “Most new churches fail, so why start more?” Which response best fits the manual’s answer to “Why do we need more churches?”",
+   "o": [
+    "Though his influence is everywhere, the church stands as God’s locus and agent offering people the opportunity to find freedom in this dark world.",
+    "The devil is God’s equal, so no church can stand against his influence in the world.",
+    "The local church is one of many hopes for people caught up in the enemy’s attacks, enslavement, distractions, and schemes.",
+    "The church is the “agent” of God only where there is no other church on every corner."
+   ],
+   "a": 0,
+   "w": "The study counters the “most plants fail” claim, but a survival rate is not the manual’s reason for planting. The manual’s answer is theological: the church is God’s locus and agent.",
+   "pg": [
+    3,
+    4
+   ],
+   "src": [
+    [
+     "Christian Post on the 2007 study",
+     "https://www.christianpost.com/article/20071115/study-reveals-state-of-u-s-church-planting/"
+    ]
+   ]
+  },
+  {
+   "t": "reflect",
+   "q": "Someone says, “Why do we need another church? There’s one on every corner.” How would you respond using the ideas of <em>locus<\/em> and <em>agent<\/em>?",
+   "w": "Consider: Where in your community are people experiencing freedom, belonging, and the Spirit’s presence (locus)? How is a local church equipped to be God’s instrument for reconciliation there (agent)? The manual’s answer is not “more buildings” but more of God’s people formed into communities of His kingdom.",
+   "pg": [
+    3,
+    4
+   ]
+  }
+ ]
+}
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var data = JSON.parse(document.getElementById('lesson-data').textContent);
+  var root = document.getElementById('questions');
+  var progressEl = document.getElementById('progress');
+  var progressLabel = document.getElementById('progress-label');
+  var doneMsg = document.getElementById('done');
+  var restartBtns = document.querySelectorAll('[data-restart]');
+  var uid = 0;
+  var completed = 0;
+  var total = data.questions.length;
+
+  var TYPE_LABEL = {
+    mc: 'Multiple choice', tf: 'True or false', ms: 'Select all that apply',
+    match: 'Matching', order: 'Put in order', cloze: 'Fill in the blanks', reflect: 'Reflection (not graded)'
+  };
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'class') n.className = attrs[k];
+      else if (k === 'html') n.innerHTML = attrs[k];
+      else if (k === 'text') n.textContent = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function same(a, b) { return a.length === b.length && a.every(function (v, i) { return v === b[i]; }); }
+  function pageLabel(pg) {
+    if (!pg || !pg.length) return '';
+    var s = pg.slice().sort(function (x, y) { return x - y; });
+    return s.length === 1 ? 'p. ' + s[0] : 'pp. ' + s[0] + '–' + s[s.length - 1];
+  }
+  function mark(sym, word) {
+    return el('span', { class: 'mark' }, [
+      el('span', { 'aria-hidden': 'true', text: sym }),
+      el('span', { class: 'sr', text: ' ' + word })
+    ]);
+  }
+
+  function updateProgress() {
+    progressEl.max = total;
+    progressEl.value = completed;
+    progressLabel.textContent = completed + ' of ' + total + ' done';
+    doneMsg.hidden = completed < total;
+  }
+
+  /* ---------- one question ---------- */
+  function buildQuestion(q, index) {
+    var id = 'q' + (++uid);
+    var state = 'open'; // open | wrong | done
+    var sec = el('section', { class: 'q' });
+    var fs = el('fieldset');
+    var legend = el('legend');
+    legend.appendChild(el('span', { class: 'qhead' }, [
+      el('span', { class: 'qnum', text: 'Question ' + (index + 1) + ' of ' + total }),
+      el('span', { class: 'qtype', text: TYPE_LABEL[q.t] })
+    ]));
+    var qtext = el('span', { class: 'qtext', id: id + '-t' });
+    if (q.t === 'cloze') qtext.textContent = 'Choose the best word for each blank.';
+    else qtext.innerHTML = q.q;
+    legend.appendChild(qtext);
+    fs.appendChild(legend);
+
+    var body = el('div', { class: 'body' });
+    var actions = el('div', { class: 'actions' });
+    var fb = el('div', { class: 'fb', role: 'status', 'aria-live': 'polite' });
+    var btnCheck = el('button', { type: 'button', class: 'btn primary', text: 'Check answer' });
+    var btnRetry = el('button', { type: 'button', class: 'btn', text: 'Try again' });
+    var btnShow = el('button', { type: 'button', class: 'btn', text: 'Show answer' });
+    btnRetry.hidden = true; btnShow.hidden = true;
+    actions.appendChild(btnCheck); actions.appendChild(btnRetry); actions.appendChild(btnShow);
+    fs.appendChild(body); fs.appendChild(actions); fs.appendChild(fb);
+    sec.appendChild(fs);
+
+    var ref = pageLabel(q.pg);
+    function explain(kind, lead) {
+      fb.innerHTML = '';
+      var box = el('div', { class: kind });
+      box.appendChild(el('strong', { class: 'lead', text: lead }));
+      if (q.w) box.appendChild(el('span', { html: q.w }));
+      if (q.qt) {
+        var bq = el('blockquote', { class: 'mq' });
+        bq.appendChild(el('span', { class: 'mqlab', text: 'In the manual (p. ' + q.qt[1] + '): ' }));
+        bq.appendChild(document.createTextNode('\u201c' + q.qt[0] + '\u201d'));
+        box.appendChild(bq);
+      }
+      if (ref) { box.appendChild(document.createElement('br')); box.appendChild(el('span', { class: 'ref', text: 'Church PLANT Manual, ' + ref })); }
+      if (q.src && q.src.length) {
+        box.appendChild(document.createElement('br'));
+        var sp = el('span', { class: 'ref', text: 'Real-world source: ' });
+        q.src.forEach(function (s, i) {
+          if (i) sp.appendChild(document.createTextNode('; '));
+          sp.appendChild(el('a', { href: s[1], text: s[0], target: '_blank', rel: 'noopener noreferrer' }));
+        });
+        box.appendChild(sp);
+      }
+      fb.appendChild(box);
+    }
+    function say(kind, lead, text) {
+      fb.innerHTML = '';
+      var box = el('div', { class: kind });
+      box.appendChild(el('strong', { class: 'lead', text: lead }));
+      if (text) box.appendChild(el('span', { text: text }));
+      fb.appendChild(box);
+    }
+
+    var T = makeType(q, body, id);   // { check(), reveal(), lock(b), clearMarks(), reset(), firstFocus() }
+
+    function finish() {
+      state = 'done';
+      sec.classList.add('done');
+      T.lock(true);
+      btnCheck.hidden = true; btnRetry.hidden = true; btnShow.hidden = true;
+      completed++; updateProgress();
+    }
+
+    btnCheck.addEventListener('click', function () {
+      if (q.t === 'reflect') {
+        explain('info', 'Something to consider');
+        finish();
+        return;
+      }
+      var r = T.check();
+      if (r.empty) { say('info', r.msg || 'Make a choice first.'); return; }
+      if (r.ok) {
+        explain('ok', 'Correct.');
+        finish();
+      } else {
+        state = 'wrong';
+        say('no', 'Not quite yet.', r.msg || 'Take another look. You can try again, or show the answer.');
+        btnCheck.hidden = true; btnRetry.hidden = false; btnShow.hidden = false;
+      }
+    });
+    btnRetry.addEventListener('click', function () {
+      state = 'open';
+      T.clearMarks(); T.lock(false);
+      fb.innerHTML = '';
+      btnCheck.hidden = false; btnRetry.hidden = true; btnShow.hidden = true;
+      T.firstFocus();
+    });
+    btnShow.addEventListener('click', function () {
+      T.reveal();
+      explain('info', 'Here is the answer.');
+      finish();
+    });
+    if (q.t === 'reflect') btnCheck.textContent = 'Show something to consider';
+
+    return sec;
+  }
+
+  /* ---------- question types ---------- */
+  function makeType(q, body, id) {
+    return ({ mc: tMC, tf: tMC, ms: tMS, match: tMatch, order: tOrder, cloze: tCloze, reflect: tReflect })[q.t](q, body, id);
+  }
+
+  function optionList(items, name, kind, id) {
+    var ul = el('ul', { class: 'opts' });
+    var nodes = items.map(function (it, i) {
+      var inputId = id + '-o' + i;
+      var input = el('input', { type: kind, name: name, id: inputId, value: String(it.v) });
+      var label = el('label', { for: inputId }, [input, el('span', { html: it.text })]);
+      var li = el('li', { class: 'opt' }, [label]);
+      ul.appendChild(li);
+      return { li: li, input: input, v: it.v, label: label };
+    });
+    return { ul: ul, nodes: nodes };
+  }
+  function setMark(node, cls, sym, word) {
+    node.li.classList.remove('good', 'bad');
+    var old = node.label.querySelector('.mark'); if (old) old.remove();
+    if (cls) { node.li.classList.add(cls); node.label.appendChild(mark(sym, word)); }
+  }
+
+  /* multiple choice and true/false */
+  function tMC(q, body, id) {
+    var items;
+    if (q.t === 'tf') items = [{ v: 0, text: 'True' }, { v: 1, text: 'False' }];
+    else items = shuffle(q.o.map(function (t, i) { return { v: i, text: t }; }));
+    var correct = q.t === 'tf' ? (q.a ? 0 : 1) : q.a;
+    var L = optionList(items, id, 'radio', id);
+    body.appendChild(L.ul);
+    function chosen() { return L.nodes.filter(function (n) { return n.input.checked; })[0]; }
+    return {
+      check: function () {
+        var c = chosen();
+        if (!c) return { empty: true, msg: 'Choose an answer first.' };
+        L.nodes.forEach(function (n) { setMark(n, null); });
+        if (c.v === correct) { setMark(c, 'good', '✓', 'Correct'); return { ok: true }; }
+        setMark(c, 'bad', '✗', 'Not this one');
+        return { ok: false };
+      },
+      reveal: function () {
+        L.nodes.forEach(function (n) { n.input.checked = (n.v === correct); setMark(n, n.v === correct ? 'good' : null, '✓', 'Correct answer'); });
+      },
+      lock: function (b) { L.nodes.forEach(function (n) { n.input.disabled = b; }); },
+      clearMarks: function () { L.nodes.forEach(function (n) { setMark(n, null); n.input.checked = false; }); },
+      firstFocus: function () { L.nodes[0].input.focus(); }
+    };
+  }
+
+  /* select all that apply */
+  function tMS(q, body, id) {
+    var items = shuffle(q.o.map(function (t, i) { return { v: i, text: t }; }));
+    body.appendChild(el('p', { class: 'hint', text: 'Select all that apply.' }));
+    var L = optionList(items, id, 'checkbox', id);
+    body.appendChild(L.ul);
+    return {
+      check: function () {
+        var sel = L.nodes.filter(function (n) { return n.input.checked; });
+        if (!sel.length) return { empty: true, msg: 'Select at least one answer first.' };
+        var wrongPicked = 0, rightPicked = 0;
+        L.nodes.forEach(function (n) {
+          var isRight = q.a.indexOf(n.v) !== -1;
+          if (n.input.checked) {
+            if (isRight) { rightPicked++; setMark(n, 'good', '✓', 'Belongs'); }
+            else { wrongPicked++; setMark(n, 'bad', '✗', 'Does not belong'); }
+          } else setMark(n, null);
+        });
+        if (!wrongPicked && rightPicked === q.a.length) return { ok: true };
+        var msg;
+        if (wrongPicked && rightPicked < q.a.length) msg = 'Some selections do not belong, and at least one correct answer is still missing.';
+        else if (wrongPicked) msg = 'Everything correct is selected, but at least one selection does not belong.';
+        else msg = 'Everything you selected belongs, but there is at least one more.';
+        return { ok: false, msg: msg };
+      },
+      reveal: function () {
+        L.nodes.forEach(function (n) {
+          var r = q.a.indexOf(n.v) !== -1;
+          n.input.checked = r; setMark(n, r ? 'good' : null, '✓', 'Belongs');
+        });
+      },
+      lock: function (b) { L.nodes.forEach(function (n) { n.input.disabled = b; }); },
+      clearMarks: function () {
+        // keep the picks that were right, clear the ones that did not belong
+        L.nodes.forEach(function (n) { if (q.a.indexOf(n.v) === -1) n.input.checked = false; setMark(n, null); });
+      },
+      firstFocus: function () { L.nodes[0].input.focus(); }
+    };
+  }
+
+  /* matching */
+  function tMatch(q, body, id) {
+    var rights = shuffle(q.pairs.map(function (p) { return p[1]; }));
+    var rows = el('div', { class: 'rows' });
+    var cells = q.pairs.map(function (p, i) {
+      var selId = id + '-m' + i;
+      var sel = el('select', { id: selId });
+      sel.appendChild(el('option', { value: '', text: 'Choose…' }));
+      rights.forEach(function (r) { sel.appendChild(el('option', { value: r, text: r })); });
+      var cell = el('div', { class: 'cell' }, [sel]);
+      var row = el('div', { class: 'row' }, [el('label', { class: 'lhs', for: selId, html: p[0] }), cell]);
+      rows.appendChild(row);
+      return { row: row, sel: sel, cell: cell, want: p[1] };
+    });
+    body.appendChild(rows);
+    function setRow(c, cls, sym, word) {
+      c.row.classList.remove('good', 'bad');
+      var old = c.cell.querySelector('.mark'); if (old) old.remove();
+      if (cls) { c.row.classList.add(cls); c.cell.appendChild(mark(sym, word)); }
+    }
+    return {
+      check: function () {
+        if (cells.some(function (c) { return !c.sel.value; })) return { empty: true, msg: 'Match every item first.' };
+        var good = 0;
+        cells.forEach(function (c) {
+          if (c.sel.value === c.want) { good++; setRow(c, 'good', '✓', 'Correct'); }
+          else setRow(c, 'bad', '✗', 'Not a match');
+        });
+        if (good === cells.length) return { ok: true };
+        return { ok: false, msg: good + ' of ' + cells.length + ' matches are right. Adjust the ones marked and try again.' };
+      },
+      reveal: function () { cells.forEach(function (c) { c.sel.value = c.want; setRow(c, 'good', '✓', 'Correct'); }); },
+      lock: function (b) { cells.forEach(function (c) { c.sel.disabled = b; }); },
+      clearMarks: function () { cells.forEach(function (c) { setRow(c, null); }); },
+      firstFocus: function () { cells[0].sel.focus(); }
+    };
+  }
+
+  /* ordering */
+  function tOrder(q, body, id) {
+    var correct = q.items.slice();
+    var cur = shuffle(correct), tries = 0;
+    while (same(cur, correct) && tries++ < 20) cur = shuffle(correct);
+    body.appendChild(el('p', { class: 'hint', text: 'Use the arrow buttons to move each item up or down.' }));
+    var ol = el('ol', { class: 'order' });
+    body.appendChild(ol);
+    var locked = false, marks = null;
+    function render(focusIdx, focusDir) {
+      ol.innerHTML = '';
+      cur.forEach(function (txt, i) {
+        var li = el('li');
+        if (marks) li.classList.add(marks[i] ? 'good' : 'bad');
+        li.appendChild(el('span', { class: 'txt', text: txt }));
+        if (marks) li.appendChild(mark(marks[i] ? '✓' : '✗', marks[i] ? 'In the right place' : 'Not in the right place'));
+        var up = el('button', { type: 'button', 'aria-label': 'Move up: ' + txt, text: '▲' });
+        var dn = el('button', { type: 'button', 'aria-label': 'Move down: ' + txt, text: '▼' });
+        up.disabled = locked || i === 0; dn.disabled = locked || i === cur.length - 1;
+        up.addEventListener('click', function () { move(i, -1); });
+        dn.addEventListener('click', function () { move(i, 1); });
+        li.appendChild(el('span', { class: 'mv' }, [up, dn]));
+        ol.appendChild(li);
+        li._up = up; li._dn = dn;
+      });
+      if (focusIdx != null) {
+        var li2 = ol.children[focusIdx];
+        var b = focusDir < 0 ? li2._up : li2._dn;
+        if (b.disabled) b = focusDir < 0 ? li2._dn : li2._up;
+        b.focus();
+      }
+    }
+    function move(i, d) {
+      var j = i + d; if (j < 0 || j >= cur.length) return;
+      var t = cur[i]; cur[i] = cur[j]; cur[j] = t;
+      marks = null;
+      render(j, d);
+    }
+    render();
+    return {
+      check: function () {
+        marks = cur.map(function (t, i) { return t === correct[i]; });
+        var n = marks.filter(Boolean).length;
+        render();
+        if (n === cur.length) return { ok: true };
+        return { ok: false, msg: n + ' of ' + cur.length + ' items are in the right place. Move the ones marked and try again.' };
+      },
+      reveal: function () { cur = correct.slice(); marks = cur.map(function () { return true; }); render(); },
+      lock: function (b) { locked = b; render(); },
+      clearMarks: function () { marks = null; render(); },
+      firstFocus: function () { var b = ol.querySelector('button:not(:disabled)'); if (b) b.focus(); }
+    };
+  }
+
+  /* fill in the blanks */
+  function tCloze(q, body, id) {
+    var p = el('p', { class: 'cloze' });
+    var parts = q.q.split(/(\{\d+\})/);
+    var blanks = [];
+    parts.forEach(function (part) {
+      var m = /^\{(\d+)\}$/.exec(part);
+      if (!m) { p.appendChild(document.createElement('span')).innerHTML = part; return; }
+      var i = +m[1], b = q.blanks[i];
+      var wrap = el('span', { class: 'blank' });
+      var sel = el('select', { 'aria-label': 'Blank ' + (i + 1) });
+      sel.appendChild(el('option', { value: '', text: 'Choose…' }));
+      shuffle(b.o.map(function (t, k) { return { t: t, k: k }; })).forEach(function (o) {
+        sel.appendChild(el('option', { value: String(o.k), text: o.t }));
+      });
+      wrap.appendChild(sel);
+      p.appendChild(wrap);
+      blanks.push({ wrap: wrap, sel: sel, want: String(b.a) });
+    });
+    body.appendChild(p);
+    function setB(b, cls, sym, word) {
+      b.wrap.classList.remove('good', 'bad');
+      var old = b.wrap.querySelector('.mark'); if (old) old.remove();
+      if (cls) { b.wrap.classList.add(cls); b.wrap.insertBefore(mark(sym, word), b.sel); }
+    }
+    return {
+      check: function () {
+        if (blanks.some(function (b) { return !b.sel.value; })) return { empty: true, msg: 'Fill in every blank first.' };
+        var good = 0;
+        blanks.forEach(function (b) {
+          if (b.sel.value === b.want) { good++; setB(b, 'good', '✓', 'Correct'); } else setB(b, 'bad', '✗', 'Not this one');
+        });
+        if (good === blanks.length) return { ok: true };
+        return { ok: false, msg: good + ' of ' + blanks.length + ' blanks are right. Adjust the ones marked and try again.' };
+      },
+      reveal: function () { blanks.forEach(function (b) { b.sel.value = b.want; setB(b, 'good', '✓', 'Correct'); }); },
+      lock: function (b2) { blanks.forEach(function (b) { b.sel.disabled = b2; }); },
+      clearMarks: function () { blanks.forEach(function (b) { setB(b, null); }); },
+      firstFocus: function () { blanks[0].sel.focus(); }
+    };
+  }
+
+  /* reflection */
+  function tReflect(q, body, id) {
+    var ta = el('textarea', { id: id + '-ta', 'aria-labelledby': id + '-t' });
+    body.appendChild(ta);
+    body.appendChild(el('p', { class: 'hint', text: 'Your response stays on this page. It is not saved or sent anywhere, and it is not graded.' }));
+    return {
+      check: function () { return { ok: true }; },
+      reveal: function () {},
+      lock: function (b) { ta.readOnly = b; },
+      clearMarks: function () {},
+      firstFocus: function () { ta.focus(); }
+    };
+  }
+
+  /* ---------- render all ---------- */
+  function render() {
+    root.innerHTML = '';
+    completed = 0;
+    uid = 0;
+    data.questions.forEach(function (q, i) { root.appendChild(buildQuestion(q, i)); });
+    updateProgress();
+  }
+  Array.prototype.forEach.call(restartBtns, function (b) {
+    b.addEventListener('click', function () {
+      render();
+      window.scrollTo(0, 0);
+      var h = document.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+    });
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>
